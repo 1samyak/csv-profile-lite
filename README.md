@@ -5,11 +5,7 @@ Get basic column statistics on a CSV before choosing a parser or cleaning step. 
 Create a tiny example:
 
 ```sh
-printf 'item,price
-A,10
-B,
-C,12.5
-' > data.csv
+printf 'item,price\nA,10\nB,\nC,12.5\n' > data.csv
 python csv_profile.py data.csv
 ```
 
