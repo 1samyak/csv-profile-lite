@@ -1,12 +1,30 @@
 # CSV Profile Lite
 
-Produce a JSON column profile from a CSV using Python 3.10+ and its standard library.
+Get basic column statistics on a CSV before choosing a parser or cleaning step. Useful when it's too large to comfortably inspect in a spreadsheet and you only need missing-value counts and numeric ranges.
 
-```
+Create a tiny example:
+
+```sh
+printf 'item,price
+A,10
+B,
+C,12.5
+' > data.csv
 python csv_profile.py data.csv
+```
+
+Output includes the row count and, for each column, present, blank, numeric, min and max. In this case price has two present values, one blank and two parseable finite numbers, ranging from 10 to 12.5.
+
+## Behavior
+
+The scan is one pass and stores per-column aggregates rather than the table. Field whitespace is trimmed before checking for blanks and numeric conversion. Column labels are preserved; blank/duplicate headers and ragged rows are rejected. Physically empty CSV rows are skipped.
+
+Numeric here means Python can convert the string into a finite float. The tool does not infer business types, validate numeric precision, count categories or decide whether a value is semantically acceptable. Input errors cause exit 2.
+
+Use Python 3.10+ and its standard library.
+
+```sh
 python -m unittest -v
 ```
 
-For each column the tool reports nonblank values, blanks, parseable finite numbers, and their range. Cell whitespace is trimmed. It rejects duplicate headers and ragged input because these otherwise lead to misleading profiles. Blank rows are skipped by Python's CSV parser. Profiles measure lexical numeric conversion, not semantic type correctness. The scan is single pass and stores only per-column aggregates (no category counts).
-
-MIT licensed. Issues and contributions welcome.
+MIT licensed.
